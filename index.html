@@ -46,7 +46,8 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 
 <style>
 header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:32px;height:72px}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.nav a,.nav b,.nav small{white-space:nowrap}
 .brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--ink)}
 .brand img{height:42px;width:auto}
 .brand b{display:block;white-space:nowrap;font-weight:500;font-size:20px;letter-spacing:.06em;line-height:1.1}
@@ -56,7 +57,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdro
 .menu a:hover{color:var(--primary)}
 .nav-btns{display:flex;gap:10px}
 .nav-btns .btn{gap:0;min-height:44px;padding:0 18px;font-size:15px}
-@media (max-width:1020px){.menu{display:none}.nav-btns{margin-left:auto}}
+@media (max-width:1240px){.menu{gap:20px}.brand small{display:none}}
+@media (max-width:1120px){.menu{display:none}.nav-btns{margin-left:auto}}
 @media (max-width:600px){.long{display:none}.nav-btns .btn-secondary,.brand small{display:none}.brand b{font-size:17px}.brand img{height:36px}}
 </style>
 <header>
@@ -78,19 +80,20 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdro
 <main id="main">
 <style>
 .hero{background-color:var(--blueprint);background-image:linear-gradient(var(--bp-line) 1px,transparent 1px),linear-gradient(90deg,var(--bp-line) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:#fff;padding:72px 0 80px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center}
 .kicker{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--bp-muted);border:1px solid rgba(156,201,238,.45);padding:6px 10px;border-radius:var(--r1)}
-.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;font-weight:700;margin:22px 0 20px}
-.hero .lead{font-size:19px;line-height:1.55;color:var(--bp-ink);max-width:520px;margin:0 0 32px}
+.hero h1{font-size:clamp(38px,4.3vw,58px);line-height:1.04;font-weight:700;letter-spacing:-.025em;margin:22px 0 20px}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--bp-ink);max-width:34em;margin:0 0 28px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero-btns .btn{white-space:nowrap}
 .checks{list-style:none;margin:-8px 0 32px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px;color:var(--bp-ink)}
-.checks li{position:relative;padding-left:24px}
+.checks li{position:relative;padding-left:24px;white-space:nowrap}
 .checks li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2px solid var(--bp-muted);border-bottom:2px solid var(--bp-muted);transform:rotate(-45deg)}
 @media (max-width:480px){.checks{grid-template-columns:1fr}}
 .hero-note{font-size:14px;color:var(--bp-note);margin:22px 0 0}
 .sheet{position:relative}
 .sheet svg{display:block;width:100%;height:auto}
-.sheet .card{position:absolute;right:3%;top:7%;background:#fff;color:var(--ink);border-radius:var(--r2);box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35;max-width:46%}
+.sheet .card{position:absolute;right:3.5%;top:22%;background:#fff;color:var(--ink);border-radius:var(--r2);box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35;max-width:none;white-space:nowrap}
 .card .ab{font-family:var(--mono);font-size:12px;color:var(--primary);border:1.5px solid var(--brand);border-radius:var(--r1);padding:4px 6px;flex:none}
 .card b{display:block}
 .card span{color:var(--ok);font-weight:500}
@@ -104,67 +107,96 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdro
       <h1>Исполнительная документация по стандарту</h1>
       <p class="lead">ГАРАНТ-ИД собирает акты, реестры и перечни ИД по виду работ, проверяет данные нормоконтролем и выгружает готовые документы в Google Docs, Word и PDF.</p>
       <ul class="checks">
-        <li>Акты АОСР, АООК, АОУС ИТО</li><li>Входной контроль материалов</li><li>Реестр и перечень ИД</li><li>Нормоконтроль перед выдачей</li>
+        <li>АОСР, АООК, АОУС ИТО</li><li>Входной контроль</li><li>Реестр и перечень ИД</li><li>Нормоконтроль</li>
       </ul>
       <div class="hero-btns">
         <a class="btn btn-light" href="https://garant-id.ru/app/">Открыть ГАРАНТ-ИД</a>
-        <a class="btn btn-line" href="#docs">Какие документы готовит</a>
+        <a class="btn btn-line" href="#docs">Какие документы</a>
       </div>
       <p class="hero-note">Работает в браузере на компьютере, установка не нужна.</p>
     </div>
 
     <div class="sheet">
-      <div class="card"><span class="ab">АОСР</span><div><b>№ 14 — армирование плиты</b><span>Нормоконтроль пройден</span></div></div>
-      <svg viewBox="0 0 600 460" role="img" aria-label="Чертёж фасада здания со штампом по ГОСТ и печатью «Принято»">
-        <g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4">
-          <rect x="6" y="6" width="588" height="448" stroke-opacity=".5"/>
-          <rect x="30" y="16" width="554" height="428"/>
-        </g>
+      <div class="card"><span class="ab">АОСР</span><div><b>№ 14 · армирование</b><span>Нормоконтроль пройден</span></div></div>
+      <svg viewBox="0 0 640 480" role="img" aria-label="Чертёж фасада здания: оси, отметки уровней, размерная цепочка и штамп по ГОСТ с печатью «Принято»">
+        <defs>
+          <pattern id="win" width="20" height="24" patternUnits="userSpaceOnUse">
+            <rect x="5" y="7" width="10" height="11" fill="rgba(156,201,238,.16)" stroke="#CFE0F0" stroke-opacity=".55" stroke-width=".8"/>
+          </pattern>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#9CC9EE" stroke-opacity=".5" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <!-- рамка листа -->
+        <rect x="4" y="4" width="632" height="472" fill="none" stroke="#fff" stroke-opacity=".35"/>
+        <rect x="24" y="12" width="604" height="456" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4"/>
         <!-- оси -->
-        <g stroke="#9CC9EE" stroke-opacity=".55" stroke-dasharray="10 4 2 4" stroke-width="1">
-          <line x1="130" y1="44" x2="130" y2="366"/><line x1="230" y1="44" x2="230" y2="366"/><line x1="330" y1="44" x2="330" y2="366"/>
+        <g stroke="#9CC9EE" stroke-opacity=".5" stroke-dasharray="14 4 2 4" stroke-width="1">
+          <line x1="150" y1="44" x2="150" y2="398"/><line x1="230" y1="44" x2="230" y2="398"/><line x1="330" y1="44" x2="330" y2="398"/><line x1="420" y1="44" x2="420" y2="398"/>
         </g>
-        <g font-family="PT Mono,monospace" font-size="13" fill="#fff" text-anchor="middle">
-          <circle cx="130" cy="382" r="12" fill="none" stroke="#fff" stroke-opacity=".8"/><text x="130" y="387">1</text>
-          <circle cx="230" cy="382" r="12" fill="none" stroke="#fff" stroke-opacity=".8"/><text x="230" y="387">2</text>
-          <circle cx="330" cy="382" r="12" fill="none" stroke="#fff" stroke-opacity=".8"/><text x="330" y="387">3</text>
+        <!-- орбита: задняя половина -->
+        <g transform="rotate(-8 285 352)" fill="none" stroke="#1E83CD" stroke-width="3.5" stroke-linecap="round">
+          <path d="M75 352 A210 34 0 0 1 495 352" stroke-opacity=".55"/>
         </g>
-        <!-- орбита -->
-        <ellipse cx="230" cy="318" rx="170" ry="38" transform="rotate(-10 230 318)" fill="none" stroke="#1E83CD" stroke-width="5" stroke-opacity=".9"/>
         <!-- здание -->
-        <g fill="rgba(30,131,205,.18)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round">
-          <path d="M150 340V196h44v144z"/>
-          <path d="M194 340V96l34-30 34 30v244z"/>
-          <path d="M262 340V226h52v114z"/>
-          <path d="M228 66v274" fill="none"/>
+        <g stroke="#fff" stroke-width="1.5" stroke-linejoin="round">
+          <rect x="150" y="196" width="80" height="176" fill="#0E3A66"/>
+          <rect x="150" y="196" width="80" height="176" fill="url(#win)"/>
+          <rect x="330" y="236" width="90" height="136" fill="#0E3A66"/>
+          <rect x="330" y="236" width="90" height="136" fill="url(#win)"/>
+          <path d="M230 372V92h100v280z" fill="#0F4275"/>
+          <path d="M230 372V92h100v280z" fill="url(#win)"/>
+          <path d="M248 92V70h64v22" fill="#0F4275"/>
+          <path d="M226 92h108M146 196h88M326 236h98" fill="none" stroke-width="2"/>
         </g>
-        <g stroke="#fff" stroke-opacity=".38" stroke-width="1">
-          <path d="M194 120h68M194 144h68M194 168h68M194 192h68M194 216h68M194 240h68M194 264h68M194 288h68M194 312h68"/>
-          <path d="M150 220h44M150 244h44M150 268h44M150 292h44M150 316h44M262 250h52M262 274h52M262 298h52M262 322h52"/>
-          <path d="M211 104v236M245 104v236M172 200v140M288 230v110"/>
+        <!-- орбита: передняя половина -->
+        <g transform="rotate(-8 285 352)" fill="none" stroke="#1E83CD" stroke-width="3.5" stroke-linecap="round">
+          <path d="M75 352 A210 34 0 0 0 495 352"/>
         </g>
-        <line x1="110" y1="340" x2="350" y2="340" stroke="#fff" stroke-width="2.2"/>
-        <!-- размерная линия -->
+        <!-- земля со штриховкой -->
+        <rect x="70" y="372" width="440" height="14" fill="url(#hatch)"/>
+        <line x1="70" y1="372" x2="510" y2="372" stroke="#fff" stroke-width="2"/>
+        <!-- отметки уровней -->
+        <g font-family="PT Mono,monospace" font-size="11" fill="#CFE0F0" stroke="none">
+          <g><path d="M96 372l-6-9h12z" fill="none" stroke="#fff"/><line x1="96" y1="363" x2="140" y2="363" stroke="#fff" stroke-opacity=".7"/><text x="60" y="358">±0,000</text></g>
+          <g><path d="M96 196l-6-9h12z" fill="none" stroke="#fff"/><line x1="96" y1="187" x2="140" y2="187" stroke="#fff" stroke-opacity=".7"/><text x="56" y="182">+21,600</text></g>
+          <g><path d="M96 70l-6-9h12z" fill="none" stroke="#fff"/><line x1="96" y1="61" x2="240" y2="61" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 3"/><text x="56" y="56">+42,000</text></g>
+        </g>
+        <!-- размерная цепочка -->
         <g stroke="#fff" stroke-opacity=".8" stroke-width="1">
-          <line x1="342" y1="66" x2="342" y2="340"/><line x1="336" y1="72" x2="348" y2="60"/><line x1="336" y1="346" x2="348" y2="334"/>
-          <line x1="262" y1="66" x2="350" y2="66" stroke-dasharray="3 3"/>
+          <line x1="146" y1="404" x2="424" y2="404"/>
+          <path d="M145 409l10-10M225 409l10-10M325 409l10-10M415 409l10-10"/>
         </g>
-        <text x="358" y="206" font-family="PT Mono,monospace" font-size="13" fill="#fff" transform="rotate(-90 358 206)" text-anchor="middle">+42,000</text>
+        <g font-family="PT Mono,monospace" font-size="11" fill="#CFE0F0" text-anchor="middle">
+          <text x="190" y="399">6000</text><text x="280" y="399">7500</text><text x="375" y="399">6600</text>
+        </g>
+        <!-- маркеры осей -->
+        <g font-family="PT Mono,monospace" font-size="12" fill="#fff" text-anchor="middle">
+          <circle cx="150" cy="432" r="11" fill="none" stroke="#fff" stroke-opacity=".85"/><text x="150" y="436">1</text>
+          <circle cx="230" cy="432" r="11" fill="none" stroke="#fff" stroke-opacity=".85"/><text x="230" y="436">2</text>
+          <circle cx="330" cy="432" r="11" fill="none" stroke="#fff" stroke-opacity=".85"/><text x="330" y="436">3</text>
+          <circle cx="420" cy="432" r="11" fill="none" stroke="#fff" stroke-opacity=".85"/><text x="420" y="436">4</text>
+        </g>
+        <!-- выноска к карточке -->
+        <g stroke="#9CC9EE" stroke-width="1.2" fill="#9CC9EE">
+          <circle cx="312" cy="250" r="3.5"/>
+          <path d="M312 250L438 168h18" fill="none"/>
+        </g>
         <!-- штамп -->
-        <g transform="translate(398 344)">
-          <rect width="186" height="100" fill="#0B2E52" stroke="#fff" stroke-width="1.4"/>
+        <g transform="translate(440 402)">
+          <rect width="188" height="66" fill="#0B2E52" stroke="#fff" stroke-width="1.4"/>
           <g stroke="#fff" stroke-opacity=".6" stroke-width="1">
-            <path d="M0 20h80M0 40h80M0 60h80M0 80h80M50 0v100M80 0v100M80 60h106"/>
+            <path d="M0 13h78M0 26h78M0 39h78M0 52h78M44 0v66M78 0v66M78 44h110M150 44v22"/>
           </g>
-          <g font-family="PT Mono,monospace" font-size="9.5" fill="#CFE0F0">
-            <text x="4" y="14">Разраб.</text><text x="4" y="34">Пров.</text><text x="4" y="54">Н.контр.</text><text x="4" y="74">Утв.</text><text x="4" y="94">Лист</text><text x="61" y="94" fill="#fff">1</text>
-            <text x="87" y="76">Комплект ИД</text><text x="87" y="92">Стадия Р</text>
+          <g font-family="PT Mono,monospace" font-size="8.5" fill="#CFE0F0">
+            <text x="4" y="10">Разраб.</text><text x="4" y="23">Пров.</text><text x="4" y="36">Н.контр.</text><text x="4" y="49">Утв.</text><text x="4" y="62">Стадия</text><text x="56" y="62" fill="#fff">Р</text>
+            <text x="84" y="58">Комплект ИД</text><text x="156" y="52">Лист</text><text x="166" y="63" fill="#fff">1</text>
           </g>
-          <text x="133" y="28" font-family="Golos Text,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">ГАРАНТ-ИД</text>
-          <text x="133" y="46" font-family="Golos Text,sans-serif" font-size="7.6" fill="#9CC9EE" text-anchor="middle">Надежность как стандарт</text>
-          <g transform="translate(72 50) rotate(-12)" stroke="#E2463D" fill="none" stroke-width="1.6">
-            <rect x="-26" y="-9" width="52" height="18" rx="3"/>
-            <text x="0" y="3.5" font-family="PT Mono,monospace" font-size="9" fill="#E2463D" stroke="none" text-anchor="middle" font-weight="700">ПРИНЯТО</text>
+          <text x="133" y="22" font-family="Golos Text,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing=".5">ГАРАНТ-ИД</text>
+          <text x="133" y="35" font-family="Golos Text,sans-serif" font-size="7.5" fill="#9CC9EE" text-anchor="middle">Надежность как стандарт</text>
+          <g transform="translate(62 32) rotate(-10)" stroke="#E2463D" fill="none" stroke-width="1.5">
+            <rect x="-24" y="-8" width="48" height="16" rx="2"/>
+            <text x="0" y="3.2" font-family="PT Mono,monospace" font-size="8.5" fill="#E2463D" stroke="none" text-anchor="middle" font-weight="700">ПРИНЯТО</text>
           </g>
         </g>
       </svg>
@@ -193,26 +225,45 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdro
 
 <style>
 .docs{background:var(--paper-2)}
-.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.leaf{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:26px 26px 48px}
-.leaf .ab{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--primary);border:1.5px solid var(--brand);border-radius:var(--r1);padding:4px 8px;margin-bottom:16px}
-.leaf p{color:var(--ink-2);font-size:15.5px;margin:8px 0 0}
-.leaf .norm{font-size:14px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.leaf .no{position:absolute;right:0;bottom:0;font-family:var(--mono);font-size:12px;color:var(--ink-2);border-left:1px solid var(--line);border-top:1px solid var(--line);padding:6px 12px;border-radius:var(--r1) 0 var(--r2) 0}
-@media (max-width:900px){.sheets{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.sheets{grid-template-columns:1fr}}
+.ved{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink);font-size:16px}
+.ved caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:13px;color:var(--ink-2);padding:0 0 10px}
+.ved th{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--ink-2);text-align:left;padding:12px 18px;border-bottom:1.5px solid var(--ink);background:#fff;white-space:nowrap}
+.ved td{padding:18px;border-top:1px solid var(--line);vertical-align:top}
+.ved tr:first-child td{border-top:0}
+.ved td.no{font-family:var(--mono);font-size:14px;color:var(--ink-2);width:76px;border-right:1px solid var(--line)}
+.ved td.code{width:128px;border-right:1px solid var(--line)}
+.ved td.code span{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--primary);border:1.5px solid var(--brand);border-radius:var(--r1);padding:3px 8px;white-space:nowrap}
+.ved td.nm b{display:block;font-size:18px;line-height:1.3;margin-bottom:4px}
+.ved td.nm span{color:var(--ink-2);font-size:15px}
+.ved td.base{width:250px;border-left:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.ved tbody tr{transition:background .15s}
+.ved tbody tr:hover{background:#F7FAFD}
+@media (max-width:760px){
+  .ved thead{display:none}
+  .ved,.ved tbody,.ved tr,.ved td{display:block;width:auto}
+  .ved tr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:16px;border-top:1px solid var(--line)}
+  .ved tr:first-child{border-top:0}
+  .ved td{padding:0;border:0!important}
+  .ved td.no{grid-column:2;grid-row:1;text-align:right;width:auto}
+  .ved td.code{grid-column:1;grid-row:1;width:auto}
+  .ved td.nm,.ved td.base{grid-column:1/3;width:auto}
+}
 </style>
 <section class="section docs" id="docs">
   <div class="wrap">
     <div class="head"><h2>Документы, которые ПТО готовит каждый день</h2><p>Поля формы подстраиваются под выбранную задачу. Структура актов — по действующим требованиям.</p></div>
-    <div class="sheets">
-      <article class="leaf"><span class="ab">АОСР</span><h3>Акты скрытых работ</h3><p>По виду работ, захватке и материалам, с подстановкой участников и подписантов.</p><div class="norm">Приказ Минстроя № 344/пр, прил. 3</div><span class="no">Лист 01</span></article>
-      <article class="leaf"><span class="ab">АООК</span><h3>Ответственные конструкции</h3><p>Акты освидетельствования с перечнем предъявленной документации и испытаний.</p><div class="norm">Приказ Минстроя № 344/пр, прил. 4</div><span class="no">Лист 02</span></article>
-      <article class="leaf"><span class="ab">АОУС ИТО</span><h3>Участки сетей</h3><p>Акты освидетельствования участков сетей инженерно-технического обеспечения.</p><div class="norm">Приказ Минстроя № 344/пр, прил. 5</div><span class="no">Лист 03</span></article>
-      <article class="leaf"><span class="ab">ВК</span><h3>Входной контроль</h3><p>Акты входного контроля и сводка по материалам с документами о качестве.</p><div class="norm">ВСН 012-88, ч. II</div><span class="no">Лист 04</span></article>
-      <article class="leaf"><span class="ab">РЕЕСТР</span><h3>Реестр и перечень ИД</h3><p>Перечень исполнительной документации по виду работ и реестр для передачи заказчику.</p><div class="norm">Перечни по НТД и НМД</div><span class="no">Лист 05</span></article>
-      <article class="leaf"><span class="ab">ОТВЕТ</span><h3>Замечания и поиск</h3><p>Ответы на замечания технадзора и поиск готовых документов по объекту.</p><div class="norm">Журнал документов объекта</div><span class="no">Лист 06</span></article>
-    </div>
+    <table class="ved">
+      <caption>Ведомость документов комплекта ИД</caption>
+      <thead><tr><th>Лист</th><th>Обозначение</th><th>Наименование</th><th>Основание</th></tr></thead>
+      <tbody>
+        <tr><td class="no">01</td><td class="code"><span>АОСР</span></td><td class="nm"><b>Акты освидетельствования скрытых работ</b><span>По виду работ, захватке и материалам, с подстановкой участников и подписантов.</span></td><td class="base">Приказ Минстроя № 344/пр, прил. 3</td></tr>
+        <tr><td class="no">02</td><td class="code"><span>АООК</span></td><td class="nm"><b>Акты ответственных конструкций</b><span>С перечнем предъявленной документации и испытаний.</span></td><td class="base">Приказ Минстроя № 344/пр, прил. 4</td></tr>
+        <tr><td class="no">03</td><td class="code"><span>АОУС ИТО</span></td><td class="nm"><b>Акты участков сетей</b><span>Освидетельствование участков сетей инженерно-технического обеспечения.</span></td><td class="base">Приказ Минстроя № 344/пр, прил. 5</td></tr>
+        <tr><td class="no">04</td><td class="code"><span>ВК</span></td><td class="nm"><b>Входной контроль</b><span>Акты входного контроля и сводка по материалам с документами о качестве.</span></td><td class="base">ВСН 012-88, ч. II</td></tr>
+        <tr><td class="no">05</td><td class="code"><span>РЕЕСТР</span></td><td class="nm"><b>Реестр и перечень ИД</b><span>Перечень по виду работ и реестр для передачи заказчику.</span></td><td class="base">Перечни по НТД и НМД</td></tr>
+        <tr><td class="no">06</td><td class="code"><span>ОТВЕТ</span></td><td class="nm"><b>Замечания и поиск</b><span>Ответы на замечания технадзора и поиск готовых документов по объекту.</span></td><td class="base">Журнал документов объекта</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -362,7 +413,9 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdro
 </section>
 
 <style>
-.faq{max-width:820px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:48px;align-items:start}
+.faq .head{margin:0}
+@media (max-width:900px){.faq{grid-template-columns:1fr;gap:16px}}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:700;font-size:18px}
 summary::-webkit-details-marker{display:none}
@@ -372,11 +425,13 @@ details p{margin:0 0 22px;color:var(--ink-2)}
 </style>
 <section class="section" id="faq">
   <div class="wrap faq">
-    <div class="head"><h2>Частые вопросы</h2></div>
+    <div class="head"><h2>Частые вопросы</h2><p>Если ответа нет — спросите администратора приложения.</p></div>
+    <div>
     <details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Приложение открывается в браузере на компьютере. В Chrome или Edge его можно закрепить отдельным окном с ярлыком на рабочем столе.</p></details>
     <details><summary>Где хранятся данные и документы?</summary><p>В Google-аккаунте организации: справочники и журнал — в Google Таблице, готовые документы — в папке «Исполнительная документация» на Google Диске.</p></details>
     <details><summary>Как получить доступ?</summary><p>Откройте приложение и отправьте заявку на допуск. После одобрения войдите по выданному логину и паролю.</p></details>
     <details><summary>Можно ли работать с телефона?</summary><p>Приложение рассчитано на компьютер: формы и документы удобнее заполнять на большом экране.</p></details>
+    </div>
   </div>
 </section>
 </main>
@@ -384,7 +439,10 @@ details p{margin:0 0 22px;color:var(--ink-2)}
 <style>
 footer{border-top:1px solid var(--line);padding:48px 0 40px;font-size:15px;color:var(--ink-2)}
 .foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:start}
-.foot img{height:96px;width:auto;margin:-6px 0 0 -6px}
+.fbrand{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.fbrand img{height:64px;width:auto}
+.fbrand b{display:block;font-weight:500;font-size:24px;letter-spacing:.06em;line-height:1.1}
+.fbrand small{display:block;color:var(--ink-2);font-size:13px;letter-spacing:.04em;margin-top:2px}
 .foot dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
 .foot dt{color:var(--ink-2)}
 .foot dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -397,7 +455,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;font-size:15px;color
 <footer>
   <div class="wrap">
     <div class="foot">
-      <img src="logo.png" alt="ГАРАНТ-ИД — Надежность как стандарт" width="123" height="96">
+      <div class="fbrand"><img src="mark.png" alt="" width="50" height="64"><span><b>ГАРАНТ-ИД</b><small>Надежность как стандарт</small></span></div>
       <dl>
         <dt>Компания</dt><dd>ООО «ГАРАНТ-ИД»</dd>
         <dt>ИНН</dt><dd>5501294865</dd>
