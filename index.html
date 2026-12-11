@@ -3,22 +3,429 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>ГАРАНТ-ИД</title>
+<title>ГАРАНТ-ИД — исполнительная документация по стандарту</title>
+<meta name="claude:search" content="Сайт ООО «ГАРАНТ-ИД» о веб-приложении для исполнительной документации в строительстве. Главный экран оформлен как синяя калька с чертежом фасада и штампом по ГОСТ, ниже листы документов, шаги работы, два приложения и вопросы. Ведёт в приложения ГАРАНТ-ИД и Гарант ПТО.">
+<meta name="description" content="ГАРАНТ-ИД — веб-приложение для исполнительной документации: АОСР, АООК, АОУС ИТО, входной контроль, реестр и перечень ИД, нормоконтроль. Надежность как стандарт.">
+<link rel="icon" type="image/png" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=PT+Mono&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f6fa; font: 14px/1.4 system-ui, sans-serif; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  #fallback { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-  #fallback a { color: #174be8; }
+/* Токены — см. DESIGN.md («Чертёжный лист») */
+:root{color-scheme:light;--ink:#0E1B2B;--ink-2:#46566B;--line:#D6E0EA;--paper:#fff;--paper-2:#F2F6FA;--brand:#1E83CD;--primary:#1668A8;--primary-hover:#11558A;--blueprint:#0B2E52;--bp-line:rgba(255,255,255,.12);--stamp:#C8322B;--ok:#157A3E;--bp-ink:#CFE0F0;--bp-muted:#9CC9EE;--bp-note:#9DB4CC;--focus-dark:#7FC0F5;--stamp-dark:#E2463D;--warn:#A86400;--r1:4px;--r2:10px;--shadow:0 18px 40px rgba(11,46,82,.12);--mono:"PT Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--primary)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:700}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r2);font:500 16px/1 inherit;font-family:inherit;text-decoration:none;border:1.5px solid transparent;transition:background .15s,border-color .15s,color .15s}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero :focus-visible,.apps :focus-visible{outline-color:var(--focus-dark)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--primary);color:var(--primary)}
+.btn-light{background:#fff;color:var(--blueprint)}
+.btn-light:hover{background:#E4EEF8}
+.btn-line{color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.section{padding:96px 0}
+.head{max-width:680px;margin-bottom:48px}
+.head p{color:var(--ink-2);font-size:19px;margin:14px 0 0}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;z-index:50}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:600px){.section{padding:64px 0}body{font-size:16px}}
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbw0VSoLuFh-OkCCjp63qbB3gK-kVPf3b_e6koYqhVk0sFjP-Lk18Q0C1cue5CRpy8qB/exec" title="ГАРАНТ-ИД" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
-<div id="fallback"><p>Приложение не открылось внутри страницы.<br><a href="https://script.google.com/macros/s/AKfycbw0VSoLuFh-OkCCjp63qbB3gK-kVPf3b_e6koYqhVk0sFjP-Lk18Q0C1cue5CRpy8qB/exec">Открыть «ГАРАНТ-ИД» напрямую</a></p></div>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--ink)}
+.brand img{height:42px;width:auto}
+.brand b{display:block;white-space:nowrap;font-weight:500;font-size:20px;letter-spacing:.06em;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.menu{display:flex;gap:26px;margin-left:auto}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500}
+.menu a:hover{color:var(--primary)}
+.nav-btns{display:flex;gap:10px}
+.nav-btns .btn{gap:0;min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:1020px){.menu{display:none}.nav-btns{margin-left:auto}}
+@media (max-width:600px){.long{display:none}.nav-btns .btn-secondary,.brand small{display:none}.brand b{font-size:17px}.brand img{height:36px}}
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="ГАРАНТ-ИД, на главную">
+      <img src="mark.png" alt="" width="44" height="56">
+      <span><b>ГАРАНТ-ИД</b><small>Надежность как стандарт</small></span>
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#docs">Документы</a><a href="#roles">Кому</a><a href="#how">Как работает</a><a href="#apps">Приложения</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="nav-btns">
+      <a class="btn btn-secondary" href="https://pts.garant-id.ru/">Гарант ПТО</a>
+      <a class="btn btn-primary" href="https://garant-id.ru/app/">Войти<span class="long">&nbsp;в ГАРАНТ-ИД</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.hero{background-color:var(--blueprint);background-image:linear-gradient(var(--bp-line) 1px,transparent 1px),linear-gradient(90deg,var(--bp-line) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:#fff;padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.kicker{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--bp-muted);border:1px solid rgba(156,201,238,.45);padding:6px 10px;border-radius:var(--r1)}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;font-weight:700;margin:22px 0 20px}
+.hero .lead{font-size:19px;line-height:1.55;color:var(--bp-ink);max-width:520px;margin:0 0 32px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.checks{list-style:none;margin:-8px 0 32px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px;color:var(--bp-ink)}
+.checks li{position:relative;padding-left:24px}
+.checks li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2px solid var(--bp-muted);border-bottom:2px solid var(--bp-muted);transform:rotate(-45deg)}
+@media (max-width:480px){.checks{grid-template-columns:1fr}}
+.hero-note{font-size:14px;color:var(--bp-note);margin:22px 0 0}
+.sheet{position:relative}
+.sheet svg{display:block;width:100%;height:auto}
+.sheet .card{position:absolute;right:3%;top:7%;background:#fff;color:var(--ink);border-radius:var(--r2);box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35;max-width:46%}
+.card .ab{font-family:var(--mono);font-size:12px;color:var(--primary);border:1.5px solid var(--brand);border-radius:var(--r1);padding:4px 6px;flex:none}
+.card b{display:block}
+.card span{color:var(--ok);font-weight:500}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:48px 0 56px}}
+@media (max-width:640px){.sheet .card{position:static;max-width:none;margin-bottom:12px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Комплект ИД · Лист 1</span>
+      <h1>Исполнительная документация по стандарту</h1>
+      <p class="lead">ГАРАНТ-ИД собирает акты, реестры и перечни ИД по виду работ, проверяет данные нормоконтролем и выгружает готовые документы в Google Docs, Word и PDF.</p>
+      <ul class="checks">
+        <li>Акты АОСР, АООК, АОУС ИТО</li><li>Входной контроль материалов</li><li>Реестр и перечень ИД</li><li>Нормоконтроль перед выдачей</li>
+      </ul>
+      <div class="hero-btns">
+        <a class="btn btn-light" href="https://garant-id.ru/app/">Открыть ГАРАНТ-ИД</a>
+        <a class="btn btn-line" href="#docs">Какие документы готовит</a>
+      </div>
+      <p class="hero-note">Работает в браузере на компьютере, установка не нужна.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="card"><span class="ab">АОСР</span><div><b>№ 14 — армирование плиты</b><span>Нормоконтроль пройден</span></div></div>
+      <svg viewBox="0 0 600 460" role="img" aria-label="Чертёж фасада здания со штампом по ГОСТ и печатью «Принято»">
+        <g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4">
+          <rect x="6" y="6" width="588" height="448" stroke-opacity=".5"/>
+          <rect x="30" y="16" width="554" height="428"/>
+        </g>
+        <!-- оси -->
+        <g stroke="#9CC9EE" stroke-opacity=".55" stroke-dasharray="10 4 2 4" stroke-width="1">
+          <line x1="130" y1="44" x2="130" y2="366"/><line x1="230" y1="44" x2="230" y2="366"/><line x1="330" y1="44" x2="330" y2="366"/>
+        </g>
+        <g font-family="PT Mono,monospace" font-size="13" fill="#fff" text-anchor="middle">
+          <circle cx="130" cy="382" r="12" fill="none" stroke="#fff" stroke-opacity=".8"/><text x="130" y="387">1</text>
+          <circle cx="230" cy="382" r="12" fill="none" stroke="#fff" stroke-opacity=".8"/><text x="230" y="387">2</text>
+          <circle cx="330" cy="382" r="12" fill="none" stroke="#fff" stroke-opacity=".8"/><text x="330" y="387">3</text>
+        </g>
+        <!-- орбита -->
+        <ellipse cx="230" cy="318" rx="170" ry="38" transform="rotate(-10 230 318)" fill="none" stroke="#1E83CD" stroke-width="5" stroke-opacity=".9"/>
+        <!-- здание -->
+        <g fill="rgba(30,131,205,.18)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M150 340V196h44v144z"/>
+          <path d="M194 340V96l34-30 34 30v244z"/>
+          <path d="M262 340V226h52v114z"/>
+          <path d="M228 66v274" fill="none"/>
+        </g>
+        <g stroke="#fff" stroke-opacity=".38" stroke-width="1">
+          <path d="M194 120h68M194 144h68M194 168h68M194 192h68M194 216h68M194 240h68M194 264h68M194 288h68M194 312h68"/>
+          <path d="M150 220h44M150 244h44M150 268h44M150 292h44M150 316h44M262 250h52M262 274h52M262 298h52M262 322h52"/>
+          <path d="M211 104v236M245 104v236M172 200v140M288 230v110"/>
+        </g>
+        <line x1="110" y1="340" x2="350" y2="340" stroke="#fff" stroke-width="2.2"/>
+        <!-- размерная линия -->
+        <g stroke="#fff" stroke-opacity=".8" stroke-width="1">
+          <line x1="342" y1="66" x2="342" y2="340"/><line x1="336" y1="72" x2="348" y2="60"/><line x1="336" y1="346" x2="348" y2="334"/>
+          <line x1="262" y1="66" x2="350" y2="66" stroke-dasharray="3 3"/>
+        </g>
+        <text x="358" y="206" font-family="PT Mono,monospace" font-size="13" fill="#fff" transform="rotate(-90 358 206)" text-anchor="middle">+42,000</text>
+        <!-- штамп -->
+        <g transform="translate(398 344)">
+          <rect width="186" height="100" fill="#0B2E52" stroke="#fff" stroke-width="1.4"/>
+          <g stroke="#fff" stroke-opacity=".6" stroke-width="1">
+            <path d="M0 20h80M0 40h80M0 60h80M0 80h80M50 0v100M80 0v100M80 60h106"/>
+          </g>
+          <g font-family="PT Mono,monospace" font-size="9.5" fill="#CFE0F0">
+            <text x="4" y="14">Разраб.</text><text x="4" y="34">Пров.</text><text x="4" y="54">Н.контр.</text><text x="4" y="74">Утв.</text><text x="4" y="94">Лист</text><text x="61" y="94" fill="#fff">1</text>
+            <text x="87" y="76">Комплект ИД</text><text x="87" y="92">Стадия Р</text>
+          </g>
+          <text x="133" y="28" font-family="Golos Text,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">ГАРАНТ-ИД</text>
+          <text x="133" y="46" font-family="Golos Text,sans-serif" font-size="7.6" fill="#9CC9EE" text-anchor="middle">Надежность как стандарт</text>
+          <g transform="translate(72 50) rotate(-12)" stroke="#E2463D" fill="none" stroke-width="1.6">
+            <rect x="-26" y="-9" width="52" height="18" rx="3"/>
+            <text x="0" y="3.5" font-family="PT Mono,monospace" font-size="9" fill="#E2463D" stroke="none" text-anchor="middle" font-weight="700">ПРИНЯТО</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.gets{border-bottom:1px solid var(--line)}
+.gets ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.gets li{padding:28px 24px 30px;border-left:1px solid var(--line)}
+.gets li:first-child{border-left:0;padding-left:0}
+.gets b{display:block;font-size:17px;margin-bottom:4px}
+.gets span{color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.gets ul{grid-template-columns:1fr 1fr}.gets li:nth-child(3){border-left:0;padding-left:0}.gets li{border-top:1px solid var(--line)}.gets li:nth-child(-n+2){border-top:0}}
+@media (max-width:520px){.gets ul{grid-template-columns:1fr}.gets li{border-left:0;padding-left:0;border-top:1px solid var(--line)}.gets li:nth-child(2){border-top:1px solid var(--line)}}
+</style>
+<section class="gets" aria-label="Что получаете">
+  <div class="wrap"><ul>
+    <li><b>Перечень по виду работ</b><span>Выбрали задачу и объект — список ИД сформирован.</span></li>
+    <li><b>Нормоконтроль</b><span>Даты, номера, документы о качестве, входной контроль.</span></li>
+    <li><b>Единые справочники</b><span>Участники, подписанты и материалы объекта в одном месте.</span></li>
+    <li><b>Готовые файлы</b><span>Google Docs, Word и PDF в папке объекта на Диске.</span></li>
+  </ul></div>
+</section>
+
+<style>
+.docs{background:var(--paper-2)}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.leaf{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:26px 26px 48px}
+.leaf .ab{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--primary);border:1.5px solid var(--brand);border-radius:var(--r1);padding:4px 8px;margin-bottom:16px}
+.leaf p{color:var(--ink-2);font-size:15.5px;margin:8px 0 0}
+.leaf .norm{font-size:14px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.leaf .no{position:absolute;right:0;bottom:0;font-family:var(--mono);font-size:12px;color:var(--ink-2);border-left:1px solid var(--line);border-top:1px solid var(--line);padding:6px 12px;border-radius:var(--r1) 0 var(--r2) 0}
+@media (max-width:900px){.sheets{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.sheets{grid-template-columns:1fr}}
+</style>
+<section class="section docs" id="docs">
+  <div class="wrap">
+    <div class="head"><h2>Документы, которые ПТО готовит каждый день</h2><p>Поля формы подстраиваются под выбранную задачу. Структура актов — по действующим требованиям.</p></div>
+    <div class="sheets">
+      <article class="leaf"><span class="ab">АОСР</span><h3>Акты скрытых работ</h3><p>По виду работ, захватке и материалам, с подстановкой участников и подписантов.</p><div class="norm">Приказ Минстроя № 344/пр, прил. 3</div><span class="no">Лист 01</span></article>
+      <article class="leaf"><span class="ab">АООК</span><h3>Ответственные конструкции</h3><p>Акты освидетельствования с перечнем предъявленной документации и испытаний.</p><div class="norm">Приказ Минстроя № 344/пр, прил. 4</div><span class="no">Лист 02</span></article>
+      <article class="leaf"><span class="ab">АОУС ИТО</span><h3>Участки сетей</h3><p>Акты освидетельствования участков сетей инженерно-технического обеспечения.</p><div class="norm">Приказ Минстроя № 344/пр, прил. 5</div><span class="no">Лист 03</span></article>
+      <article class="leaf"><span class="ab">ВК</span><h3>Входной контроль</h3><p>Акты входного контроля и сводка по материалам с документами о качестве.</p><div class="norm">ВСН 012-88, ч. II</div><span class="no">Лист 04</span></article>
+      <article class="leaf"><span class="ab">РЕЕСТР</span><h3>Реестр и перечень ИД</h3><p>Перечень исполнительной документации по виду работ и реестр для передачи заказчику.</p><div class="norm">Перечни по НТД и НМД</div><span class="no">Лист 05</span></article>
+      <article class="leaf"><span class="ab">ОТВЕТ</span><h3>Замечания и поиск</h3><p>Ответы на замечания технадзора и поиск готовых документов по объекту.</p><div class="norm">Журнал документов объекта</div><span class="no">Лист 06</span></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.role{padding:28px;border-left:1px solid var(--line)}
+.role:first-child{border-left:0}
+.role .tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-bottom:14px}
+.role ul{margin:12px 0 0;padding:0 0 0 18px;color:var(--ink-2);font-size:15.5px}
+.role li{margin:5px 0}
+.role li::marker{color:var(--brand)}
+@media (max-width:900px){.roles{grid-template-columns:1fr}.role{border-left:0;border-top:1px solid var(--line)}.role:first-child{border-top:0}}
+</style>
+<section class="section" id="roles">
+  <div class="wrap">
+    <div class="head"><h2>Кому пригодится</h2><p>Одно приложение для всех, кто готовит и сдаёт исполнительную документацию по объекту.</p></div>
+    <div class="roles">
+      <article class="role"><span class="tag">Роль 1</span><h3>Инженеру ПТО</h3><ul><li>Формировать акты и реестр ИД по виду работ</li><li>Проверять комплект нормоконтролем</li><li>Отвечать на замечания технадзора</li></ul></article>
+      <article class="role"><span class="tag">Роль 2</span><h3>Прорабу и мастеру</h3><ul><li>Передавать в ПТО данные о работах, захватках и материалах</li><li>Держать под рукой акты входного контроля</li></ul></article>
+      <article class="role"><span class="tag">Роль 3</span><h3>Руководителю участка</h3><ul><li>Видеть журнал документов по объекту</li><li>Быстро находить готовые акты через поиск ИД</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.tour{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:start}
+.tabs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;position:relative}
+.tabs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;width:100%;padding:14px 16px;border-radius:var(--r2);cursor:pointer;min-height:44px}
+.tabs button:hover{background:var(--paper-2)}
+.tabs button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.tabs .pt{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-family:var(--mono);color:var(--ink-2);background:#fff}
+.tabs b{display:block;font-size:18px;line-height:1.3}
+.tabs span.d{display:block;color:var(--ink-2);font-size:15px;margin-top:2px}
+.tabs [aria-selected=true]{background:var(--paper-2)}
+.tabs [aria-selected=true] .pt{border-color:var(--primary);background:var(--primary);color:#fff}
+.win{border:1.5px solid var(--ink);border-radius:var(--r1);background:#fff;position:relative}
+.win-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1.5px solid var(--ink);font-size:14px;font-weight:700}
+.win-top nav{display:flex;gap:4px;font-weight:500}
+.win-top nav span{padding:4px 10px;border-radius:var(--r1);color:var(--ink-2);font-size:13px}
+.win-top nav span.on{background:var(--paper-2);color:var(--ink)}
+.pane{padding:22px;min-height:330px}
+.pane[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.lbl{font-size:12.5px;color:var(--ink-2);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r1);background:#fff}
+.chip.on{border-color:var(--primary);background:#E8F1FA;color:var(--primary);font-weight:500}
+.lst{margin:0;padding:0;list-style:none;font-size:14px}
+.lst li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lst li span:last-child{color:var(--ink-2);white-space:nowrap;font-size:13px}
+.fld{border:1px solid var(--line);border-radius:var(--r1);padding:9px 12px;font-size:14px;margin-bottom:12px;background:var(--paper-2)}
+.ok{color:var(--ok);font-weight:500}
+.wn{color:var(--warn);font-weight:500}
+.outs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.outs span{font-size:13px;font-weight:500;padding:8px 12px;border-radius:var(--r1);border:1.5px solid var(--primary);color:var(--primary)}
+.outs span:first-child{background:var(--primary);color:#fff}
+.win-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.win-foot span{padding:7px 14px}
+.win-foot span+span{border-left:1px solid var(--line)}
+.sample{font-size:13px;color:var(--ink-2);margin:10px 0 0}
+@media (max-width:900px){.tour{grid-template-columns:1fr;gap:20px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs button{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:10px 4px}.tabs b{font-size:14px}.tabs span.d{display:none}}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}.pane{padding:16px}.win-top nav{display:none}}
+</style>
+<section class="section docs" id="how">
+  <div class="wrap">
+    <div class="head"><h2>Как это выглядит в работе</h2><p>Четыре шага от задачи до готового файла. Нажмите на шаг, чтобы увидеть соответствующий экран.</p></div>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Шаги работы" aria-orientation="vertical">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="pt">1</span><span><b>Выберите задачу</b><span class="d">АОСР, АООК, реестр, перечень ИД</span></span></button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="pt">2</span><span><b>Укажите объект</b><span class="d">Объект, шифр и подраздел из справочников</span></span></button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="pt">3</span><span><b>Заполните форму</b><span class="d">Только поля, нужные для этой задачи</span></span></button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="pt">4</span><span><b>Получите документ</b><span class="d">Нормоконтроль и выгрузка</span></span></button>
+      </div>
+      <div>
+        <div class="win">
+          <div class="win-top"><span>ГАРАНТ-ИД · Исполнительная документация</span><nav aria-hidden="true"><span class="on">Перечень ИД</span><span>Поиск ИД</span><span>Справочники</span></nav></div>
+          <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1">
+            <div class="grid2">
+              <div><p class="lbl">Задача</p><div class="chips"><span class="chip on">АОСР</span><span class="chip">АООК</span><span class="chip">АОУС ИТО</span><span class="chip">Входной контроль</span><span class="chip">Реестр ИД</span><span class="chip">Перечень ИД</span><span class="chip">Ответ на замечание</span></div></div>
+              <div><p class="lbl">Перечень ИД для вида работ «Армирование»</p><ul class="lst"><li><span>АОСР на армирование</span><span>прил. 3, 344/пр</span></li><li><span>Акт входного контроля арматуры</span><span>ВСН 012-88</span></li><li><span>Исполнительная схема</span><span>ГОСТ Р 51872</span></li><li><span>Документы о качестве</span><span>сертификаты</span></li></ul></div>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+            <div class="grid2">
+              <div><p class="lbl">Объект</p><div class="fld">Жилой дом, корпус 2</div><p class="lbl">Шифр проекта</p><div class="fld">012-24-КЖ</div><p class="lbl">Подраздел</p><div class="fld">КЖ1 — фундаментная плита</div></div>
+              <div><p class="lbl">Участники и подписанты (из справочника)</p><ul class="lst"><li><span>Застройщик</span><span>подставлен</span></li><li><span>Лицо, осуществляющее строительство</span><span>подставлен</span></li><li><span>Строительный контроль</span><span>подставлен</span></li><li><span>Проектировщик</span><span>подставлен</span></li></ul></div>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+            <div class="grid2">
+              <div><p class="lbl">Вид работ</p><div class="fld">Армирование фундаментной плиты</div><p class="lbl">Захватка и оси</p><div class="fld">Захватка 2, оси 1–6 / А–Г</div><p class="lbl">Сроки</p><div class="fld">с 03.11 по 12.11</div></div>
+              <div><p class="lbl">Материалы</p><ul class="lst"><li><span>Арматура А500С Ø12</span><span>серт. № 4512</span></li><li><span>Арматура А240 Ø8</span><span>серт. № 3398</span></li><li><span>Фиксаторы защитного слоя</span><span>паспорт</span></li></ul><p class="lbl" style="margin-top:14px">Исполнительная схема</p><div class="fld">ИС-КЖ1-02.pdf</div></div>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+            <p class="lbl">Нормоконтроль АОСР № 14</p>
+            <ul class="lst"><li><span>Даты работ в пределах сроков</span><span class="ok">✓ верно</span></li><li><span>Номера актов без пропусков</span><span class="ok">✓ верно</span></li><li><span>Документы о качестве на все материалы</span><span class="ok">✓ верно</span></li><li><span>Акт входного контроля на арматуру</span><span class="ok">✓ есть</span></li><li><span>Счёт или УПД вместо сертификата</span><span class="ok">✓ не найдено</span></li></ul>
+            <div class="outs" aria-label="Выгрузка"><span>Google Docs</span><span>Word</span><span>PDF</span></div>
+          </div>
+          <div class="win-foot"><span>Схема интерфейса</span><span>Лист 2</span></div>
+        </div>
+        <p class="sample">Пример данных. Экраны упрощены, чтобы показать порядок работы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.apps{background-color:var(--blueprint);background-image:linear-gradient(var(--bp-line) 1px,transparent 1px),linear-gradient(90deg,var(--bp-line) 1px,transparent 1px);background-size:120px 120px;color:#fff}
+.apps .head p{color:var(--bp-ink)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.app{border:1.5px solid rgba(255,255,255,.55);border-radius:var(--r1);padding:32px;display:flex;flex-direction:column;position:relative;background:rgba(11,46,82,.6)}
+.app::after{content:attr(data-sheet);position:absolute;right:-1px;bottom:-1px;font-family:var(--mono);font-size:12px;color:var(--bp-ink);border:1px solid rgba(255,255,255,.55);padding:6px 12px}
+.app .top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.app .top img{height:48px;width:auto}
+.app .mk{display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--bp-muted);border-radius:var(--r1);font-family:var(--mono);color:#fff}
+.app small{display:block;color:var(--bp-muted);font-size:14px}
+.fit{margin:-4px 0 16px;color:var(--bp-ink);font-size:15.5px;padding-bottom:16px;border-bottom:1px dashed rgba(255,255,255,.3)}
+.choice{margin:28px 0 0;padding:16px 20px;border-left:3px solid var(--bp-muted);background:rgba(255,255,255,.06);color:var(--bp-ink);font-size:15.5px;max-width:820px}
+.choice b{color:#fff}
+.app ul{margin:0 0 28px;padding:0 0 0 20px;color:var(--bp-ink)}
+.app li{margin:6px 0}
+.app li::marker{color:var(--bp-muted)}
+.app .go{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.app .url{font-family:var(--mono);font-size:13px;color:var(--bp-muted)}
+@media (max-width:820px){.pair{grid-template-columns:1fr}.app{padding:26px 22px 44px}}
+</style>
+<section class="section apps" id="apps">
+  <div class="wrap">
+    <div class="head"><h2>Два приложения на одном домене</h2><p>Вход в оба — по вашему логину и паролю. Открываются в браузере, без установки.</p></div>
+    <div class="pair">
+      <article class="app" data-sheet="Прил. 1">
+        <div class="top"><img src="mark-white.png" alt="" width="38" height="48"><div><h3>ГАРАНТ-ИД</h3><small>Исполнительная документация</small></div></div>
+        <p class="fit">Подходит, когда нужно собрать и сдать комплект ИД по объекту.</p>
+        <ul><li>АОСР, АООК, АОУС ИТО, входной контроль</li><li>Перечень и реестр ИД по виду работ</li><li>Нормоконтроль и поиск документов</li><li>Выгрузка в Google Docs, Word, PDF</li></ul>
+        <div class="go"><a class="btn btn-light" href="https://garant-id.ru/app/">Открыть ГАРАНТ-ИД</a><span class="url">garant-id.ru/app</span></div>
+      </article>
+      <article class="app" data-sheet="Прил. 2">
+        <div class="top"><span class="mk" aria-hidden="true">ПТО</span><div><h3>Гарант ПТО</h3><small>Рабочее место инженера ПТО</small></div></div>
+        <p class="fit">Подходит для остальных задач отдела ПТО на объекте.</p>
+        <ul><li>Отдельное приложение для задач ПТО</li><li>Тот же вход по логину и паролю</li><li>Работает на поддомене garant-id.ru</li><li>Открывается в браузере, без установки</li></ul>
+        <div class="go"><a class="btn btn-line" href="https://pts.garant-id.ru/">Открыть Гарант ПТО</a><span class="url">pts.garant-id.ru</span></div>
+      </article>
+    </div>
+    <p class="choice"><b>Коротко о выборе.</b> Акты, реестры и перечни ИД — в ГАРАНТ-ИД. Остальная работа отдела ПТО — в Гарант ПТО. Вход в оба — по одному логину.</p>
+  </div>
+</section>
+
+<style>
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:22px;line-height:1;color:var(--primary)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 22px;color:var(--ink-2)}
+</style>
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <div class="head"><h2>Частые вопросы</h2></div>
+    <details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Приложение открывается в браузере на компьютере. В Chrome или Edge его можно закрепить отдельным окном с ярлыком на рабочем столе.</p></details>
+    <details><summary>Где хранятся данные и документы?</summary><p>В Google-аккаунте организации: справочники и журнал — в Google Таблице, готовые документы — в папке «Исполнительная документация» на Google Диске.</p></details>
+    <details><summary>Как получить доступ?</summary><p>Откройте приложение и отправьте заявку на допуск. После одобрения войдите по выданному логину и паролю.</p></details>
+    <details><summary>Можно ли работать с телефона?</summary><p>Приложение рассчитано на компьютер: формы и документы удобнее заполнять на большом экране.</p></details>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:48px 0 40px;font-size:15px;color:var(--ink-2)}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:start}
+.foot img{height:96px;width:auto;margin:-6px 0 0 -6px}
+.foot dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.foot dt{color:var(--ink-2)}
+.foot dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.foot nav{display:flex;flex-direction:column}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+.foot nav a:hover{text-decoration:underline}
+.copy{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+@media (max-width:820px){.foot{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="logo.png" alt="ГАРАНТ-ИД — Надежность как стандарт" width="123" height="96">
+      <dl>
+        <dt>Компания</dt><dd>ООО «ГАРАНТ-ИД»</dd>
+        <dt>ИНН</dt><dd>5501294865</dd>
+        <dt>ОГРН</dt><dd>1265500010456</dd>
+        <dt>Город</dt><dd>г. Омск</dd>
+      </dl>
+      <nav aria-label="Приложения">
+        <a href="https://garant-id.ru/app/">ГАРАНТ-ИД</a>
+        <a href="https://pts.garant-id.ru/">Гарант ПТО</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+    </div>
+    <div class="copy">© 2026 ООО «ГАРАНТ-ИД»</div>
+  </div>
+</footer>
 <script>
-  // Если за 25 с рамка так и не загрузилась — показываем прямую ссылку.
-  var ok = false; document.getElementById('app').addEventListener('load', function () { ok = true; });
-  setTimeout(function () { if (!ok) { document.getElementById('app').style.display = 'none'; document.getElementById('fallback').style.display = 'flex'; } }, 25000);
+{
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});};
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t));
+    t.addEventListener('keydown',e=>{
+      const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+      let n=null;if(k)n=tabs[(i+k+tabs.length)%tabs.length];else if(e.key==='Home')n=tabs[0];else if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();show(n);n.focus();}
+    });
+  });
+}
 </script>
 </body>
 </html>
